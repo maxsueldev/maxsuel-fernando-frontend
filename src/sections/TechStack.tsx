@@ -30,9 +30,9 @@ function TechStack() {
     <section
       id="tecnologias"
       aria-labelledby="tech-stack-title"
-      className="overflow-hidden border-y border-white/10 bg-surface/40 px-6 py-24"
+      className="overflow-hidden border-y border-white/10 py-14 md:py-20"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-8 lg:px-14 xl:px-16">
         <motion.p
           initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}

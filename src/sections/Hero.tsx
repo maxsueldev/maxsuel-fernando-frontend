@@ -1,126 +1,153 @@
 import { motion, useReducedMotion } from "motion/react";
+import CountUp from "../components/CountUp";
+import CodeEditorHero from "../components/CodeEditorHero";
+import Button from "../components/Button";
 
 function Hero() {
   const shouldReduceMotion = useReducedMotion();
+
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 24,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+    },
+  };
 
   return (
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="flex min-h-screen items-center px-6 py-28 md:px-12"
+      className="pt-30 pb-20 md:pt-34 lg:pt-28 lg:pb-18"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-8 xl:gap-12">
-        {/* Coluna esquerda: conteúdo */}
-        <div className="min-w-0">
-          {/* <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="font-mono text-xs uppercase tracking-[0.25em] text-accent"
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.2fr] lg:gap-8 xl:gap-12 px-8 sm:px-10 lg:px-14 xl:px-16">
+        {/* Conteúdo principal */}
+        <motion.div
+          className="w-full max-w-lg min-w-0 text-left md:mx-auto md:text-center lg:mx-0 lg:text-left"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: shouldReduceMotion ? 0 : 0.12,
+              },
+            },
+          }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          {/* Disponibilidade */}
+          <motion.div
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="flex w-fit items-center gap-2 rounded-xl bg-hero-hire px-3 py-2 text-accent md:mx-auto lg:mx-0"
           >
-            Desenvolvedor Front-End Júnior
-          </motion.p> */}
+            <div className="h-2 w-2 rounded-full bg-accent" />
+            <p className="text-[8px] sm:text-[10px]">
+              DISPONÍVEL PARA OPORTUNIDADES
+            </p>
+          </motion.div>
 
+          {/* Identificação */}
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="my-4 text-xs leading-tight text-accent sm:text-sm"
+          >
+            DESENVOLVEDOR FRONT-END / MACEIÓ, BR
+          </motion.p>
+
+          {/* Título */}
           <motion.h1
             id="hero-title"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: shouldReduceMotion ? 0 : 0.15,
-            }}
-            className="mt-12 whitespace-nowrap font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl"
+            variants={fadeUp}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="font-display text-3xl font-semibold leading-9 sm:leading-14 lg:leading-11 tracking-tight sm:text-5xl lg:text-4xl"
           >
-            Maxsuel Fernando
+            Interfaces que unem clareza, código e experiência.
           </motion.h1>
 
+          {/* Descrição */}
           <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: shouldReduceMotion ? 0 : 0.25,
-            }}
-            className="mt-1 text-xl font-medium leading-tight text-accent sm:text-2xl"
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="mt-2 text-base leading-7 text-muted sm:text-lg"
           >
-            Desenvolvedor Front-End
+            Desenvolvo produtos digitais responsivos com React e TypeScript,
+            transformando desafios de negócio em interfaces acessíveis e bem
+            estruturadas.
           </motion.p>
 
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: shouldReduceMotion ? 0 : 0.3,
-            }}
-            className="mt-8 max-w-2xl text-base leading-8 text-muted sm:text-lg"
-          >
-            Desenvolvo interfaces modernas, responsivas e bem estruturadas,
-            utilizando React, TypeScript e Tailwind CSS. Meu foco é criar
-            experiências digitais com atenção à usabilidade, organização e
-            qualidade do código.
-          </motion.p>
-
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: shouldReduceMotion ? 0 : 0.45,
-            }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <a
+          {/* Botões */}
+          <div className="mt-8 flex flex-wrap justify-start gap-4 md:justify-center lg:justify-start">
+            <Button
               href="#projetos"
-              className="rounded-sm bg-accent px-6 py-4 font-semibold text-bg transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="bg-accent text-bg transition-transform hover:-translate-y-1"
             >
-              Explorar projetos ↗
-            </a>
+              Ver projetos
+            </Button>
 
-            <a
-              href="https://github.com/maxsueldev"
-              target="_blank"
+            <Button
+              href="/curriculo/Maxsuel-Fernando-Front-End-Junior.pdf"
+              download="Maxsuel-Fernando-Front-End.pdf"
               rel="noopener noreferrer"
-              aria-label="Visitar meu perfil no GitHub (abre em nova aba)"
-              className="rounded-sm border border-white/15 px-6 py-4 text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              aria-label="Baixar meu currículo"
+              className="border-white/15 text-foreground transition-colors hover:border-accent hover:text-accent"
             >
-              GitHub ↗
-            </a>
-          </motion.div>
+              Baixar currículo
+            </Button>
+          </div>
 
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: 0.8,
-              delay: shouldReduceMotion ? 0 : 0.7,
-            }}
-            className="mt-14 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-muted"
+          {/* Indicadores */}
+          <div
+            className="mt-6 flex flex-wrap justify-start gap-x-12 gap-y-3 font-mono text-xs text-muted md:justify-center lg:justify-start"
             aria-label="Principais tecnologias e área de atuação"
           >
-            <span>REACT</span>
-            <span>TYPESCRIPT</span>
-            <span>TAILWIND CSS</span>
-            <span>UI DEVELOPMENT</span>
-          </motion.div>
-        </div>
+            <div>
+              <p className="text-3xl font-bold text-white sm:text-4xl">
+                <CountUp value={22} />
+              </p>
+              <p>PROJETOS</p>
+            </div>
 
-        {/* Coluna direita: imagem */}
+            <div>
+              <p className="text-3xl font-bold text-white sm:text-4xl">
+                <CountUp value={6} />
+              </p>
+              <p>EM DESTAQUE</p>
+            </div>
+
+            <div>
+              <p className="text-3xl font-bold text-white sm:text-4xl">
+                <CountUp value={100} suffix="%" />
+              </p>
+              <p>RESPONSIVO</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Editor de código */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
+          className="hidden min-w-0 items-center justify-center lg:flex lg:min-w[500px]"
+          initial={{
+            opacity: 0,
+            x: shouldReduceMotion ? 0 : 35,
+          }}
+          whileInView={{
+            opacity: 1,
+            x: 0,
+          }}
           transition={{
             duration: 0.8,
             delay: shouldReduceMotion ? 0 : 0.3,
+            ease: "easeOut",
           }}
-          className="flex min-w-0 items-center justify-center"
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <img
-            src="/images/laptop_preview.png"
-            alt="Imagem em linhas de um laptop e uma caneca"
-            className="h-auto w-full max-w-[500px] object-contain rounded-sm"
-            fetchPriority="high"
-          />
+          <CodeEditorHero />
         </motion.div>
       </div>
     </section>

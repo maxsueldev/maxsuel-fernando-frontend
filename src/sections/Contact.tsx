@@ -22,11 +22,8 @@ export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="contato"
-      className="border-y border-white/10 bg-surface/40 px-6 py-24"
-    >
-      <div className="mx-auto max-w-7xl">
+    <section id="contato" className="border-y border-white/10 py-14 md:py-20">
+      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-8 lg:px-14 xl:px-16">
         {/* Cabeçalho */}
         <div className="mb-12">
           <motion.span

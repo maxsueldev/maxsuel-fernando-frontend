@@ -13,8 +13,8 @@ function App() {
 
       <main id="conteudo-principal" tabIndex={-1}>
         <Hero />
-        <TechStack />
         <Projects />
+        <TechStack />
         <Journey />
         <Contact />
       </main>

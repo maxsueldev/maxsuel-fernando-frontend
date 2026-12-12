@@ -29,9 +29,9 @@ export default function Journey() {
     <section
       id="experiencias"
       aria-labelledby="journey-title"
-      className="px-6 pt-12 pb-24 md:px-12 md:pt-24"
+      className="py-14 md:py-20 bg-surface/40"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-8 lg:px-14 xl:px-16">
         {/* Cabeçalho */}
         <div className="mb-12">
           <motion.span
@@ -41,7 +41,7 @@ export default function Journey() {
             transition={{ duration: 0.5 }}
             className="font-mono text-sm text-[#64E6C5]"
           >
-            03 / TRAJETÓRIA
+            03 / EXPERIÊNCIAS
           </motion.span>
 
           <motion.h2

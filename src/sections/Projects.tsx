@@ -8,9 +8,9 @@ function Projects() {
     <section
       id="projetos"
       aria-labelledby="projects-title"
-      className="px-6 pt-24 pb-2 md:px-12"
+      className="py-14 md:py-20 bg-surface/40"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-8 lg:px-14 xl:px-16">
         <motion.p
           initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -18,7 +18,7 @@ function Projects() {
           transition={{ duration: 0.5 }}
           className="font-mono text-xs uppercase tracking-[0.2em] text-accent"
         >
-          02 / Project Showcase
+          02 / Meus projetos
         </motion.p>
 
         <div className="mt-6 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -30,7 +30,7 @@ function Projects() {
             transition={{ duration: 0.6 }}
             className="max-w-2xl font-display text-4xl font-semibold sm:text-6xl"
           >
-            Projetos que demonstram minha evolução.
+            Do código à aplicação.
           </motion.h2>
 
           <motion.a
@@ -48,7 +48,7 @@ function Projects() {
           </motion.a>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-6 md:grid-cols-2 grid-cols-1 max-w-6xl mx-auto">
           {projects.map((project, index) => (
             <motion.article
               key={project.number}
@@ -65,11 +65,11 @@ function Projects() {
                   ? undefined
                   : { y: -5, transition: { duration: 0.25 } }
               }
-              className="group border border-white/10 bg-surface p-6 transition-colors duration-300 hover:border-accent/50 sm:p-8"
+              className="group border border-white/10 bg-surface p-6 transition-colors duration-300 hover:border-accent/50 sm:p-8 rounded-xl"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm text-accent">
-                  / {project.number}
+                  / {project.number}-{project.title}
                 </span>
 
                 <span className="font-mono text-xs text-muted">
@@ -77,21 +77,21 @@ function Projects() {
                 </span>
               </div>
 
-              <div className="mt-10 overflow-hidden border border-white/10 bg-bg">
+              <div className="mt-10 aspect-video overflow-hidden border border-white/10 bg-bg">
                 <img
                   src={project.image}
                   alt={`Captura de tela do projeto ${project.title}`}
-                  className="aspect-video w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="bg-white h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
 
-              <h3
+              <h2
                 id={`project-title-${project.number}`}
                 className="mt-8 font-display text-2xl font-semibold"
               >
                 {project.title}
-              </h3>
+              </h2>
 
               <p className="mt-4 min-h-14 leading-7 text-muted">
                 {project.description}
