@@ -46,16 +46,14 @@ function Hero() {
             className="flex w-fit items-center gap-2 rounded-xl bg-hero-hire px-3 py-2 text-accent md:mx-auto lg:mx-0"
           >
             <div className="h-2 w-2 rounded-full bg-accent" />
-            <p className="text-[8px] sm:text-[10px]">
-              DISPONÍVEL PARA OPORTUNIDADES
-            </p>
+            <p className="text-[12px]">DISPONÍVEL PARA OPORTUNIDADES</p>
           </motion.div>
 
           {/* Identificação */}
           <motion.p
             variants={fadeUp}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="my-4 text-xs leading-tight text-accent sm:text-sm"
+            className="my-4  text-lg leading-7 text-accent sm:text-sm"
           >
             DESENVOLVEDOR FRONT-END / MACEIÓ, BR
           </motion.p>
@@ -65,7 +63,7 @@ function Hero() {
             id="hero-title"
             variants={fadeUp}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="font-display text-3xl font-semibold leading-9 sm:leading-14 lg:leading-11 tracking-tight sm:text-5xl lg:text-4xl"
+            className="font-display font-semibold leading-13 sm:leading-14 lg:leading-11 tracking-tight mt-8 text-5xl sm:text-5xl lg:text-4xl"
           >
             Interfaces que unem clareza, código e experiência.
           </motion.h1>
@@ -82,7 +80,7 @@ function Hero() {
           </motion.p>
 
           {/* Botões */}
-          <div className="mt-8 flex flex-wrap justify-start gap-4 md:justify-center lg:justify-start">
+          <div className="mt-14 flex flex-wrap justify-start gap-4 md:justify-center lg:justify-start">
             <Button
               href="#projetos"
               className="bg-accent text-bg transition-transform hover:-translate-y-1"
