@@ -21,7 +21,7 @@ function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="pt-30 pb-20 md:pt-34 lg:pt-28 lg:pb-18"
+      className="pt-30 pb-20 md:pt-34 lg:pt-28 lg:pb-18 min-h-dvh"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.2fr] lg:gap-8 xl:gap-12 px-8 sm:px-10 lg:px-14 xl:px-16">
         {/* Conteúdo principal */}
