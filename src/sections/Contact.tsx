@@ -31,7 +31,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-mono text-sm text-[#64E6C5]"
+            className="font-mono text-sm text-accent"
           >
             04 / CONTATO
           </motion.span>
@@ -41,7 +41,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-3 text-3xl font-bold text-[#F1F5F9] md:text-4xl"
+            className="mt-3 text-3xl font-bold text-foreground md:text-4xl"
           >
             Vamos conversar?
           </motion.h2>
@@ -51,7 +51,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 max-w-2xl text-[#94A3B8]"
+            className="mt-4 max-w-2xl text-muted"
           >
             Estou aberto a oportunidades profissionais e conexões na área de
             tecnologia. Entre em contato pelos canais abaixo.
@@ -74,14 +74,14 @@ export default function Contact() {
                 delay: shouldReduceMotion ? 0 : index * 0.12,
               }}
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#151D30] p-5 transition-all hover:border-[#64E6C5]/50 hover:bg-[#64E6C5]/5"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition-all hover:border-accent/50 hover:bg-accent/5"
             >
               <div>
                 <span className="block text-xs text-[#64748B]">
                   {link.label}
                 </span>
 
-                <span className="mt-2 block break-all text-sm text-[#F1F5F9] transition-colors group-hover:text-[#64E6C5]">
+                <span className="mt-2 block break-all text-sm text-foreground transition-colors group-hover:text-accent">
                   {link.value}
                 </span>
               </div>
@@ -93,7 +93,7 @@ export default function Contact() {
                   repeat: Infinity,
                   repeatDelay: 1,
                 }}
-                className="text-lg text-[#64E6C5]"
+                className="text-lg text-accent"
               >
                 ↗
               </motion.span>

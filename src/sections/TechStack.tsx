@@ -40,7 +40,7 @@ function TechStack() {
           transition={{ duration: 0.5 }}
           className="font-mono text-xs uppercase tracking-[0.2em] text-accent"
         >
-          01 / Stack tecnológica
+          02 / Stack tecnológica
         </motion.p>
 
         <div className="mt-6 grid gap-10 md:grid-cols-2 md:items-end">

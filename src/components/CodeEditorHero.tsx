@@ -97,10 +97,10 @@ export default function CodeEditorHero() {
       initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="w-full overflow-hidden rounded-lg border border-white/10 bg-[#0b1020] shadow-2xl"
+      className="w-full overflow-hidden rounded-lg border border-white/10 bg-bg shadow-2xl"
     >
       {/* Title bar */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#151d30] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-white/10 bg-surface px-4 py-3">
         <div className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -125,7 +125,7 @@ export default function CodeEditorHero() {
           onClick={() => selectTab("app")}
           className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
             activeTab === "app"
-              ? "border-t-accent bg-[#0b1020]"
+              ? "border-t-accent bg-bg"
               : "border-t-transparent hover:bg-white/5"
           }`}
         >
@@ -142,7 +142,7 @@ export default function CodeEditorHero() {
           onClick={() => selectTab("context")}
           className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
             activeTab === "context"
-              ? "border-t-accent bg-[#0b1020]"
+              ? "border-t-accent bg-bg"
               : "border-t-transparent hover:bg-white/5"
           }`}
         >
@@ -159,7 +159,7 @@ export default function CodeEditorHero() {
           onClick={() => selectTab("stack")}
           className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
             activeTab === "stack"
-              ? "border-t-accent bg-[#0b1020]"
+              ? "border-t-accent bg-bg"
               : "border-t-transparent hover:bg-white/5"
           }`}
         >
@@ -210,7 +210,7 @@ export default function CodeEditorHero() {
       </div>
 
       {/* Status bar */}
-      <div className="flex items-center justify-between bg-[#151d30] px-4 py-2 font-mono text-[10px] text-muted">
+      <div className="flex items-center justify-between bg-surface px-4 py-2 font-mono text-[10px] text-muted">
         <div className="flex gap-4">
           <span>TSX</span>
           <span>UTF-8</span>

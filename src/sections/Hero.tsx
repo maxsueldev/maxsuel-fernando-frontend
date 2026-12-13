@@ -21,7 +21,7 @@ function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="pt-30 pb-20 md:pt-34 lg:pt-28 lg:pb-18 min-h-dvh"
+      className="pt-30 pb-20 lg:pt-28 lg:pb-18 min-h-dvh"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.2fr] lg:gap-8 xl:gap-12 px-8 sm:px-10 lg:px-14 xl:px-16">
         {/* Conteúdo principal */}
@@ -46,14 +46,16 @@ function Hero() {
             className="flex w-fit items-center gap-2 rounded-xl bg-hero-hire px-3 py-2 text-accent md:mx-auto lg:mx-0"
           >
             <div className="h-2 w-2 rounded-full bg-accent" />
-            <p className="text-[12px]">DISPONÍVEL PARA OPORTUNIDADES</p>
+            <p className="text-[12px] xl:text-[10px]">
+              DISPONÍVEL PARA OPORTUNIDADES
+            </p>
           </motion.div>
 
           {/* Identificação */}
           <motion.p
             variants={fadeUp}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="my-4  text-lg leading-7 text-accent sm:text-sm"
+            className="my-4 xl:my-2 text-lg leading-7 text-accent sm:text-sm"
           >
             DESENVOLVEDOR FRONT-END / MACEIÓ, BR
           </motion.p>
@@ -63,7 +65,7 @@ function Hero() {
             id="hero-title"
             variants={fadeUp}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="font-display font-semibold leading-13 sm:leading-14 lg:leading-11 tracking-tight mt-8 text-5xl sm:text-5xl lg:text-4xl"
+            className="font-display font-semibold leading-13 sm:leading-14 lg:leading-11 xl:leading-10 tracking-tight mt-8 md:mt-4 text-5xl sm:text-5xl lg:text-4xl"
           >
             Interfaces que unem clareza, código e experiência.
           </motion.h1>
@@ -80,7 +82,7 @@ function Hero() {
           </motion.p>
 
           {/* Botões */}
-          <div className="mt-14 flex flex-wrap justify-start gap-4 md:justify-center lg:justify-start">
+          <div className="mt-14 sm:mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
             <Button
               href="#projetos"
               className="bg-accent text-bg transition-transform hover:-translate-y-1"
@@ -101,7 +103,7 @@ function Hero() {
 
           {/* Indicadores */}
           <div
-            className="mt-6 flex flex-wrap justify-start gap-x-12 gap-y-3 font-mono text-xs text-muted md:justify-center lg:justify-start"
+            className="mt-6 xl:mt-4 flex flex-wrap justify-center lg:justify-start gap-x-12 gap-y-3 font-mono text-xs text-muted md:justify-center"
             aria-label="Principais tecnologias e área de atuação"
           >
             <div>

@@ -39,7 +39,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="font-mono text-sm text-[#64E6C5]"
+            className="font-mono text-sm text-accent"
           >
             03 / EXPERIÊNCIAS
           </motion.span>
@@ -50,7 +50,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-3 text-3xl font-bold text-[#F1F5F9] md:text-4xl"
+            className="mt-3 text-3xl font-bold text-foreground md:text-4xl"
           >
             Minha trajetória profissional
           </motion.h2>
@@ -60,7 +60,7 @@ export default function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 max-w-2xl text-[#94A3B8]"
+            className="mt-4 max-w-2xl text-muted"
           >
             Conheça minhas competências, experiências, formações e conhecimentos
             desenvolvidos ao longo da minha trajetória.
@@ -72,7 +72,7 @@ export default function Journey() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6 }}
-          className="grid w-full min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-[#151D30] md:grid-cols-[260px_minmax(0,1fr)]"
+          className="grid w-full min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-surface md:grid-cols-[260px_minmax(0,1fr)]"
         >
           {/* Menu lateral */}
           <aside className="min-w-0 border-b border-white/10 p-4 md:border-b-0 md:border-r md:p-6">
@@ -96,10 +96,10 @@ export default function Journey() {
                     whileHover={shouldReduceMotion ? undefined : { x: 3 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className={`shrink-0 rounded-lg px-4 py-3 text-left text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#64E6C5] md:w-full ${
+                    className={`shrink-0 rounded-lg px-4 py-3 text-left text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:w-full ${
                       isActive
-                        ? "bg-[#64E6C5]/10 font-medium text-[#64E6C5]"
-                        : "text-[#94A3B8] hover:bg-white/5 hover:text-[#F1F5F9]"
+                        ? "bg-accent/10 font-medium text-accent"
+                        : "text-muted hover:bg-white/5 hover:text-foreground"
                     }`}
                   >
                     {section.label}
@@ -126,12 +126,12 @@ export default function Journey() {
                   <div className="mb-7">
                     <h3
                       id="journey-section-title"
-                      className="text-xl font-semibold text-[#F1F5F9] md:text-2xl"
+                      className="text-xl font-semibold text-foreground md:text-2xl"
                     >
                       {selectedSection.label}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       {selectedSection.description}
                     </p>
                   </div>
@@ -158,10 +158,10 @@ export default function Journey() {
                             shouldReduceMotion ? undefined : { scale: 0.97 }
                           }
                           transition={{ duration: 0.2 }}
-                          className={`max-w-full break-words rounded-lg border px-4 py-2.5 text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#64E6C5] ${
+                          className={`max-w-full wrap-break-word rounded-lg border px-4 py-2.5 text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                             isActive
-                              ? "border-[#64E6C5]/40 bg-[#64E6C5]/10 text-[#64E6C5]"
-                              : "border-white/10 text-[#94A3B8] hover:border-white/20 hover:text-[#F1F5F9]"
+                              ? "border-accent/40 bg-accent/10 text-accent"
+                              : "border-white/10 text-muted hover:border-white/20 hover:text-foreground"
                           }`}
                         >
                           {item.label}
@@ -186,11 +186,11 @@ export default function Journey() {
                         className="pt-7"
                       >
                         <div className="mb-1">
-                          <span className="font-mono text-xs uppercase tracking-wider text-[#64E6C5]">
+                          <span className="font-mono text-xs uppercase tracking-wider text-accent">
                             Detalhes
                           </span>
 
-                          <h4 className="mt-2 text-xl font-semibold text-[#F1F5F9]">
+                          <h4 className="mt-2 text-xl font-semibold text-foreground">
                             {selectedItem.title}
                           </h4>
 
@@ -201,7 +201,7 @@ export default function Journey() {
                           )}
                         </div>
 
-                        <p className="max-w-3xl text-sm leading-7 text-[#94A3B8]">
+                        <p className="max-w-3xl text-sm leading-7 text-muted">
                           {selectedItem.description}
                         </p>
 
@@ -222,7 +222,7 @@ export default function Journey() {
                                 }}
                                 className="flex gap-3 text-sm leading-relaxed text-[#CBD5E1]"
                               >
-                                <span className="mt-1 text-[#64E6C5]">
+                                <span className="mt-1 text-accent">
                                   <span aria-hidden="true">▹</span>
                                 </span>
 
@@ -250,7 +250,7 @@ export default function Journey() {
                                   duration: 0.3,
                                   delay: shouldReduceMotion ? 0 : index * 0.04,
                                 }}
-                                className="mt-2 rounded-md border border-white/10 bg-[#0B1020] px-4.5 py-2 font-mono text-xs text-[#94A3B8]"
+                                className="mt-2 rounded-md border border-white/10 bg-bg px-4.5 py-2 font-mono text-xs text-muted"
                               >
                                 {tag}
                               </motion.span>

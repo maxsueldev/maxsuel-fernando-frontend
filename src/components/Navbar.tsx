@@ -81,7 +81,7 @@ function Navbar() {
                 duration: shouldReduceMotion ? 0 : 0.2,
                 ease: "easeOut",
               }}
-              className="absolute left-0 top-full z-50 flex w-full flex-col gap-4 border-t border-white/10 bg-[#0b1020] px-6 py-6 shadow-xl md:hidden"
+              className="absolute left-0 top-full z-50 flex w-full flex-col gap-4 border-t border-white/10 bg-bg px-6 py-6 shadow-xl md:hidden"
             >
               {navigation.map((item, index) => (
                 <motion.a
