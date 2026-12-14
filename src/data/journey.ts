@@ -1,21 +1,6 @@
-export interface JourneyItem {
-  id: string;
-  label: string;
-  title: string;
-  subtitle?: string;
-  description: string;
-  details?: string[];
-  tags?: string[];
-}
+import type { IJourney } from "../interface/IJourney";
 
-export interface JourneySection {
-  id: string;
-  label: string;
-  description: string;
-  items: JourneyItem[];
-}
-
-export const journeySections: JourneySection[] = [
+export const journeySections: IJourney[] = [
   {
     id: "skills",
     label: "Habilidades técnicas",

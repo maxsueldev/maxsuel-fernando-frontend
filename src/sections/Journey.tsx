@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+
 import { journeySections } from "../data/journey";
+
+import IntroSection from "../components/IntroSection";
+import Container from "../components/Container";
 
 export default function Journey() {
   const [activeSection, setActiveSection] = useState("skills");
@@ -16,6 +20,42 @@ export default function Journey() {
     (item) => item.id === activeItem,
   );
 
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 12,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+    },
+  };
+
+  const fadeLeft = {
+    hidden: {
+      opacity: 0,
+      x: shouldReduceMotion ? 0 : -8,
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+    },
+  };
+
+  const staggerContainer = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.05,
+      },
+    },
+  };
+
+  const transition = {
+    duration: shouldReduceMotion ? 0 : 0.3,
+    ease: "easeOut" as const,
+  };
+
   function handleSectionChange(sectionId: string) {
     const section = journeySections.find((item) => item.id === sectionId);
 
@@ -28,54 +68,33 @@ export default function Journey() {
   return (
     <section
       id="experiencias"
-      aria-labelledby="journey-title"
-      className="py-14 md:py-20 bg-surface/40"
+      aria-label="Minha trajetória profissional"
+      className="bg-surface/40 py-14 sm:py-15 lg:py-20"
     >
-      <div className="mx-auto max-w-7xl px-8 sm:px-10 md:px-8 lg:px-14 xl:px-16">
-        {/* Cabeçalho */}
-        <div className="mb-12">
-          <motion.span
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="font-mono text-sm text-accent"
-          >
-            03 / EXPERIÊNCIAS
-          </motion.span>
-
-          <motion.h2
-            id="journey-title"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-3 text-3xl font-bold text-foreground md:text-4xl"
-          >
-            Minha trajetória profissional
-          </motion.h2>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 max-w-2xl text-muted"
-          >
-            Conheça minhas competências, experiências, formações e conhecimentos
-            desenvolvidos ao longo da minha trajetória.
-          </motion.p>
+      <Container>
+        {/* Header */}
+        <div className="mb-8 md:mb-11">
+          <IntroSection
+            description="03 / EXPERIÊNCIAS"
+            title="Minha trajetória profissional."
+            subtitle="Conheça minhas competências, experiências, formações e conhecimentos desenvolvidos ao longo da minha trajetória."
+          />
         </div>
 
+        {/* Journey Panel */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.6 }}
+          variants={fadeUp}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.6,
+            ease: "easeOut",
+          }}
           className="grid w-full min-w-0 grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-surface md:grid-cols-[260px_minmax(0,1fr)]"
         >
-          {/* Menu lateral */}
-          <aside className="min-w-0 border-b border-white/10 p-4 md:border-b-0 md:border-r md:p-6">
+          {/* Lateral Menu */}
+          <aside className="min-w-0 border-b border-white/10 p-4 md:border-r md:border-b-0 md:p-6">
             <p className="mb-4 px-3 font-mono text-xs uppercase tracking-wider text-[#64748B]">
               Navegação
             </p>
@@ -109,7 +128,7 @@ export default function Journey() {
             </nav>
           </aside>
 
-          {/* Conteúdo dinâmico */}
+          {/* Dynamic Content */}
           <div className="min-w-0 p-5 md:p-8">
             <AnimatePresence mode="wait">
               {selectedSection && (
@@ -121,8 +140,9 @@ export default function Journey() {
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3 }}
+                  transition={transition}
                 >
+                  {/* Section Header */}
                   <div className="mb-7">
                     <h3
                       id="journey-section-title"
@@ -136,7 +156,7 @@ export default function Journey() {
                     </p>
                   </div>
 
-                  {/* Botões dos itens */}
+                  {/* Items Buttons */}
                   <div
                     role="group"
                     aria-label={`Itens de ${selectedSection.label}`}
@@ -158,7 +178,7 @@ export default function Journey() {
                             shouldReduceMotion ? undefined : { scale: 0.97 }
                           }
                           transition={{ duration: 0.2 }}
-                          className={`max-w-full wrap-break-word rounded-lg border px-4 py-2.5 text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                          className={`max-w-full rounded-lg border px-4 py-2.5 text-sm wrap-break-word transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                             isActive
                               ? "border-accent/40 bg-accent/10 text-accent"
                               : "border-white/10 text-muted hover:border-white/20 hover:text-foreground"
@@ -170,7 +190,7 @@ export default function Journey() {
                     })}
                   </div>
 
-                  {/* Detalhes do item selecionado */}
+                  {/* Selected Item Details */}
                   <AnimatePresence mode="wait">
                     {selectedItem && (
                       <motion.div
@@ -182,7 +202,7 @@ export default function Journey() {
                         exit={
                           shouldReduceMotion ? undefined : { opacity: 0, y: -6 }
                         }
-                        transition={{ duration: 0.3 }}
+                        transition={transition}
                         className="pt-7"
                       >
                         <div className="mb-1">
@@ -205,21 +225,19 @@ export default function Journey() {
                           {selectedItem.description}
                         </p>
 
+                        {/* Details */}
                         {selectedItem.details && (
-                          <ul className="mt-5 space-y-2">
+                          <motion.ul
+                            initial={shouldReduceMotion ? false : "hidden"}
+                            animate="visible"
+                            variants={staggerContainer}
+                            className="mt-5 space-y-2"
+                          >
                             {selectedItem.details.map((detail, index) => (
                               <motion.li
                                 key={index}
-                                initial={
-                                  shouldReduceMotion
-                                    ? false
-                                    : { opacity: 0, x: -8 }
-                                }
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{
-                                  duration: 0.3,
-                                  delay: shouldReduceMotion ? 0 : index * 0.05,
-                                }}
+                                variants={fadeLeft}
+                                transition={transition}
                                 className="flex gap-3 text-sm leading-relaxed text-[#CBD5E1]"
                               >
                                 <span className="mt-1 text-accent">
@@ -229,33 +247,29 @@ export default function Journey() {
                                 {detail}
                               </motion.li>
                             ))}
-                          </ul>
+                          </motion.ul>
                         )}
 
+                        {/* Tags */}
                         {selectedItem.tags && selectedItem.tags.length > 0 && (
-                          <div
+                          <motion.div
+                            initial={shouldReduceMotion ? false : "hidden"}
+                            animate="visible"
+                            variants={staggerContainer}
                             aria-label="Tecnologias e conhecimentos relacionados"
                             className="mt-3 flex flex-wrap gap-2"
                           >
-                            {selectedItem.tags.map((tag, index) => (
+                            {selectedItem.tags.map((tag) => (
                               <motion.span
                                 key={tag}
-                                initial={
-                                  shouldReduceMotion
-                                    ? false
-                                    : { opacity: 0, y: 8 }
-                                }
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{
-                                  duration: 0.3,
-                                  delay: shouldReduceMotion ? 0 : index * 0.04,
-                                }}
+                                variants={fadeUp}
+                                transition={transition}
                                 className="mt-2 rounded-md border border-white/10 bg-bg px-4.5 py-2 font-mono text-xs text-muted"
                               >
                                 {tag}
                               </motion.span>
                             ))}
-                          </div>
+                          </motion.div>
                         )}
                       </motion.div>
                     )}
@@ -265,7 +279,7 @@ export default function Journey() {
             </AnimatePresence>
           </div>
         </motion.div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+// Cada array representa uma linha e cada objeto representa o texto e cor
 export const editorApp = [
   [
     { text: "import", color: "text-purple-400" },

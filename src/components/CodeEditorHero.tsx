@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { KeyboardEvent } from "react";
+import { useReducedMotion } from "motion/react";
 import { editorContext } from "../data/editorContext";
 import { editorApp } from "../data/editorApp";
 import { editorStack } from "../data/editorStack";
-
-type Token = {
-  text: string;
-  color: string;
-};
+import type { Token } from "../interface/ITokenCodeEditor";
 
 type Tab = "app" | "context" | "stack";
+
+const tabs: { id: Tab; label: string }[] = [
+  { id: "app", label: "App.tsx" },
+  { id: "context", label: "ThemeContext.tsx" },
+  { id: "stack", label: "Stack.ts" },
+];
 
 const codeFiles: Record<Tab, Token[][]> = {
   app: editorApp,
@@ -24,6 +27,12 @@ export default function CodeEditorHero() {
   const shouldReduceMotion = useReducedMotion();
 
   const [activeTab, setActiveTab] = useState<Tab>("app");
+  const [isDesktop, setIsDesktop] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px)").matches,
+  );
+
   const [position, setPosition] = useState({
     line: 0,
     char: 0,
@@ -31,13 +40,32 @@ export default function CodeEditorHero() {
 
   const codeLines = codeFiles[activeTab];
 
+  // Detecta se o editor está em uma resolução desktop.
   useEffect(() => {
-    if (shouldReduceMotion) {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+
+    const handleResize = (event: MediaQueryListEvent) => {
+      setIsDesktop(event.matches);
+    };
+
+    setIsDesktop(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleResize);
+    };
+  }, []);
+
+  // Efeito de digitação progressiva.
+  useEffect(() => {
+    if (shouldReduceMotion || !isDesktop) {
       return;
     }
 
     const currentLine = codeLines[position.line];
 
+    // Reinicia a digitação após terminar o arquivo.
     if (currentLine === undefined) {
       const timeout = window.setTimeout(() => {
         setPosition({ line: 0, char: 0 });
@@ -66,11 +94,34 @@ export default function CodeEditorHero() {
     );
 
     return () => window.clearTimeout(timeout);
-  }, [position, codeLines, shouldReduceMotion]);
+  }, [position, codeLines, shouldReduceMotion, isDesktop]);
 
   const selectTab = (tab: Tab) => {
     setActiveTab(tab);
     setPosition({ line: 0, char: 0 });
+  };
+
+  // Navegação por teclado entre as abas.
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = tabs.findIndex((tab) => tab.id === activeTab);
+
+    let nextIndex = currentIndex;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    const nextTab = tabs[nextIndex];
+
+    selectTab(nextTab.id);
+
+    document.getElementById(`editor-tab-${nextTab.id}`)?.focus();
   };
 
   const renderLine = (tokens: Token[], visibleChars: number) => {
@@ -92,13 +143,10 @@ export default function CodeEditorHero() {
     });
   };
 
+  const showFullCode = shouldReduceMotion || !isDesktop;
+
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="w-full overflow-hidden rounded-lg border border-white/10 bg-bg shadow-2xl"
-    >
+    <div className="w-full overflow-hidden rounded-lg border border-white/10 bg-bg shadow-2xl">
       {/* Title bar */}
       <div className="flex items-center justify-between border-b border-white/10 bg-surface px-4 py-3">
         <div className="flex items-center gap-2">
@@ -116,78 +164,58 @@ export default function CodeEditorHero() {
       <div
         role="tablist"
         aria-label="Arquivos do editor"
+        onKeyDown={handleTabKeyDown}
         className="flex border-b border-white/10 bg-[#10182a]"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "app"}
-          onClick={() => selectTab("app")}
-          className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
-            activeTab === "app"
-              ? "border-t-accent bg-bg"
-              : "border-t-transparent hover:bg-white/5"
-          }`}
-        >
-          <span className="text-xs text-sky-400">TS</span>
-          <span className="font-mono text-[10px] text-slate-300 sm:text-xs">
-            App.tsx
-          </span>
-        </button>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            id={`editor-tab-${tab.id}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            aria-controls={`editor-panel-${tab.id}`}
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            onClick={() => selectTab(tab.id)}
+            className={`flex cursor-pointer items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
+              activeTab === tab.id
+                ? "border-t-accent bg-bg"
+                : "border-t-transparent hover:bg-white/5"
+            }`}
+          >
+            <span className="text-xs text-sky-400">TS</span>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "context"}
-          onClick={() => selectTab("context")}
-          className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
-            activeTab === "context"
-              ? "border-t-accent bg-bg"
-              : "border-t-transparent hover:bg-white/5"
-          }`}
-        >
-          <span className="text-xs text-sky-400">TS</span>
-          <span className="font-mono text-[10px] text-slate-300 sm:text-xs">
-            ThemeContext.tsx
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "stack"}
-          onClick={() => selectTab("stack")}
-          className={`cursor-pointer flex items-center gap-2 border-r border-white/10 border-t-2 px-3 py-2 transition-colors sm:px-4 ${
-            activeTab === "stack"
-              ? "border-t-accent bg-bg"
-              : "border-t-transparent hover:bg-white/5"
-          }`}
-        >
-          <span className="text-xs text-sky-400">TS</span>
-          <span className="font-mono text-[10px] text-slate-300 sm:text-xs">
-            Stack.ts
-          </span>
-        </button>
+            <span className="font-mono text-[10px] text-slate-300 sm:text-xs">
+              {tab.label}
+            </span>
+          </button>
+        ))}
       </div>
 
       {/* Editor */}
-      <div className="overflow-x-auto px-3 py-5 sm:px-5">
+      <div
+        id={`editor-panel-${activeTab}`}
+        role="tabpanel"
+        aria-labelledby={`editor-tab-${activeTab}`}
+        className="overflow-x-auto px-3 py-5 sm:px-5"
+      >
         <pre className="font-mono text-[10px] leading-3 sm:text-xs sm:leading-4">
           <code>
             {codeLines.map((tokens, index) => {
               const isCurrentLine = index === position.line;
 
               const isVisible =
-                shouldReduceMotion || index < position.line || isCurrentLine;
+                showFullCode || index < position.line || isCurrentLine;
+
               const visibleChars =
-                shouldReduceMotion || index < position.line
+                showFullCode || index < position.line
                   ? getLineLength(tokens)
                   : isCurrentLine
                     ? position.char
                     : 0;
 
               return (
-                <div
+                <span
                   key={`${activeTab}-${index}`}
                   className="flex min-h-5 sm:min-h-4"
                 >
@@ -198,11 +226,11 @@ export default function CodeEditorHero() {
                   <span className="whitespace-pre">
                     {isVisible && renderLine(tokens, visibleChars)}
 
-                    {isCurrentLine && !shouldReduceMotion && (
+                    {isCurrentLine && !showFullCode && (
                       <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-accent align-middle" />
                     )}
                   </span>
-                </div>
+                </span>
               );
             })}
           </code>
@@ -218,6 +246,6 @@ export default function CodeEditorHero() {
 
         <span>React · TypeScript</span>
       </div>
-    </motion.div>
+    </div>
   );
 }

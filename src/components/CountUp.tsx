@@ -1,13 +1,8 @@
 import { animate } from "motion/react";
 import { useEffect, useState } from "react";
+import type { ICountUp } from "../interface/ICountUp";
 
-type CountUpProps = {
-  value: number;
-  duration?: number;
-  suffix?: string;
-};
-
-function CountUp({ value, duration = 2, suffix = "" }: CountUpProps) {
+function CountUp({ value, duration = 2, suffix = "" }: ICountUp) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {

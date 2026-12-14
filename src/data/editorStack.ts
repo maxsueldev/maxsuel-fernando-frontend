@@ -1,3 +1,4 @@
+// Cada array representa uma linha e cada objeto representa o texto e cor
 export const editorStack = [
   [
     { text: "type", color: "text-purple-400" },

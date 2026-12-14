@@ -51,11 +51,7 @@ body {
 }
 
 .animate-tech-scroll {
-  animation: tech-scroll 30s linear infinite;
-}
-
-.animate-tech-scroll:hover {
-  animation-play-state: paused;
+  animation: tech-scroll 25s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

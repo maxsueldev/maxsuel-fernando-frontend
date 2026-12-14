@@ -1,55 +1,44 @@
-import { Globe, NotebookPen } from "lucide-react";
-import type { Project } from "../data/projects";
+import { Globe } from "lucide-react";
 import Button from "./Button";
 import { FaGithub } from "react-icons/fa6";
+import type { IProject } from "../interface/IProject";
 
-const CardProjectCol4 = (project: Project) => {
+const CardProjectCol4 = (project: IProject) => {
   return (
     <article
       key={project.number}
-      className="border border-white/10 bg-surface transition-colors duration-300 hover:border-accent/50 px-4 lg:px-8 py-4 lg:pb-4 rounded-xl"
+      className="px-4 lg:pb-2 py-4 lg:py-1 h-full bg-surface border border-white/10 transition-colors duration-300 hover:border-accent/50 rounded-xl"
     >
       <div className="overflow-hidden">
-        <div className="flex flex-col items-center">
+        {/* Div Image & Text */}
+        <div className="flex flex-col items-center lg:items-start">
+          {/* Image */}
           <img
             src={project.image}
             alt={`Captura de tela do projeto ${project.title}`}
-            className="rounded-xl bg-white object-contain object-center my-3"
+            className="my-3 rounded-xl object-contain object-center"
             loading="lazy"
           />
 
+          {/* Title */}
           <div className="mt-6 lg:mt-0">
             <h2
               id={`project-title-${project.number}`}
-              className="font-display text-2xl lg:text-xl font-semibold"
+              className="text-2xl lg:text-base font-display font-semibold"
             >
               {project.title}
             </h2>
           </div>
 
-          <span className="font-mono text-xs text-accent">
+          {/* Category */}
+          <span className="text-xs sm:text-base lg:text-xs text-accent font-mono">
             {project.category}
           </span>
-
-          <p className="mt-3 lg:text-sm leading-7 text-muted">
-            {/* {project.description} */}
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nobis
-            eveniet, suscipit culpa nam incidunt illo magni.
-          </p>
-
-          {/* <div className="mt-3 flex flex-wrap gap-3 justify-center">
-            {project.technologies.map((technology) => (
-              <span
-                key={technology}
-                className="font-mono text-xs text-accent leading-3"
-              >
-                {technology.toUpperCase()}
-              </span>
-            ))}
-          </div> */}
         </div>
 
-        <div className="hidden lg:flex mt-14 sm:mt-4 justify-center gap-3">
+        {/* Buttons */}
+        <div className="mt-14 sm:mt-4 mb-3 lg:mb-1 hidden lg:flex justify-center gap-3">
+          {/* Demo Button */}
           {project.demo && (
             <Button
               href={project.demo}
@@ -57,34 +46,35 @@ const CardProjectCol4 = (project: Project) => {
               px="px-4"
               py="py-2"
               text="text-sm"
-              className="border-white/15 text-foreground transition-colors hover:border-accent hover:text-accent"
+              className="text-foreground border-white/15 transition-colors hover:border-accent hover:text-accent"
             >
               Demo
             </Button>
           )}
 
+          {/* GitHub Button */}
           <Button
             href={project.github}
             target="_blank"
             px="px-4"
             py="py-2"
             text="text-sm"
-            className="border-white/15 text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="text-foreground border-white/15 transition-colors hover:border-accent hover:text-accent"
           >
             GitHub
           </Button>
         </div>
 
+        {/* Buttons Mobile */}
         <div className="mt-4 lg:hidden flex gap-5 justify-center">
-          {/* Estudo de caso */}
-          <a href="#">
-            <NotebookPen size={38} color="#64e6c5" />
-          </a>
+          {/* GitHub Button */}
           <a href={project.github}>
-            <FaGithub size={38} color="#64e6c5" />
+            <FaGithub color="#64e6c5" className="w-8 h-8" />
           </a>
+
+          {/* Demo Button */}
           <a href={project.demo}>
-            <Globe size={38} color="#64e6c5" />
+            <Globe color="#64e6c5" className="w-8 h-8" />
           </a>
         </div>
       </div>
