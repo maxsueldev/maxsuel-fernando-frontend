@@ -3,10 +3,14 @@ export const editorContext = [
   [
     { text: "import", color: "text-purple-400" },
     {
-      text: " { createContext, useContext, useState, type ReactNode } ",
+      text: " { createContext, useContext, useState, ",
       color: "text-slate-300",
     },
-    { text: "from", color: "text-purple-400" },
+    { text: "type", color: "text-purple-400" },
+    { text: " ReactNode } ", color: "text-slate-300" },
+  ],
+  [
+    { text: "   from", color: "text-purple-400" },
     { text: ' "react"', color: "text-emerald-300" },
     { text: ";", color: "text-slate-300" },
   ],
@@ -130,8 +134,12 @@ export const editorContext = [
     { text: "    throw", color: "text-purple-400" },
     { text: " new Error", color: "text-blue-400" },
     {
-      text: '("useTheme deve ser usado dentro de ThemeProvider");',
+      text: '("useTheme deve estar em ThemeProvider"',
       color: "text-emerald-300",
+    },
+    {
+      text: ");",
+      color: "text-slate-300",
     },
   ],
   [{ text: "  }", color: "text-slate-300" }],

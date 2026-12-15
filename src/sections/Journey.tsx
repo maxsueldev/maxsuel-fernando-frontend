@@ -115,7 +115,7 @@ export default function Journey() {
                     whileHover={shouldReduceMotion ? undefined : { x: 3 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className={`shrink-0 rounded-lg px-4 py-3 text-left text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:w-full ${
+                    className={`cursor-pointer shrink-0 rounded-lg px-4 py-3 text-left text-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:w-full ${
                       isActive
                         ? "bg-accent/10 font-medium text-accent"
                         : "text-muted hover:bg-white/5 hover:text-foreground"
@@ -178,7 +178,7 @@ export default function Journey() {
                             shouldReduceMotion ? undefined : { scale: 0.97 }
                           }
                           transition={{ duration: 0.2 }}
-                          className={`max-w-full rounded-lg border px-4 py-2.5 text-sm wrap-break-word transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                          className={`cursor-pointer max-w-full rounded-lg border px-4 py-2.5 text-sm wrap-break-word transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                             isActive
                               ? "border-accent/40 bg-accent/10 text-accent"
                               : "border-white/10 text-muted hover:border-white/20 hover:text-foreground"

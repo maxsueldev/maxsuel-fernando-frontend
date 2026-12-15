@@ -31,9 +31,9 @@ function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="min-h-dvh pt-30 pb-14 sm:pt-33 sm:pb-15 lg:pt-28 lg:pb-20"
+      className="flex min-h-dvh items-center pt-30 pb-14"
     >
-      <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.2fr] lg:gap-8 xl:gap-12">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.7fr_1.2fr] xl:grid-cols-[1.2fr_1.4fr] lg:gap-4 xl:gap-10">
         {/* Main Content */}
         <motion.div
           className="w-full max-w-lg min-w-0 text-left md:mx-auto md:text-center lg:mx-0 lg:text-left"
@@ -131,7 +131,7 @@ function Hero() {
               duration: shouldReduceMotion ? 0 : 0.45,
               ease: "easeOut",
             }}
-            className="mt-6 flex flex-wrap justify-center gap-x-12 gap-y-3 font-mono text-xs text-muted xl:mt-4 lg:justify-start"
+            className="mt-6 flex flex-wrap justify-center gap-x-12 lg:gap-4 xl:gap-8 xl:gap-x-12 gap-y-3 font-mono text-xs text-muted xl:mt-4 lg:justify-start"
             aria-label="Principais tecnologias e área de atuação"
           >
             <IndicatorCounter value={22} indicatorName="PROJETOS" />
@@ -148,7 +148,7 @@ function Hero() {
 
         {/* Animated Code Editor */}
         <motion.div
-          className="hidden min-w-0 items-center justify-center lg:flex lg:min-w-[500px]"
+          className="hidden min-w-0 items-center justify-center lg:flex"
           initial={
             shouldReduceMotion
               ? false

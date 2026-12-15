@@ -90,7 +90,7 @@ export default function CodeEditorHero() {
           });
         }
       },
-      position.char === lineLength ? 250 : 35,
+      position.char === lineLength ? 150 : 25,
     );
 
     return () => window.clearTimeout(timeout);
@@ -197,7 +197,8 @@ export default function CodeEditorHero() {
         id={`editor-panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`editor-tab-${activeTab}`}
-        className="overflow-x-auto px-3 py-5 sm:px-5"
+        tabIndex={0}
+        className="overflow-x-auto px-3 py-5 lg:h-[min(54dvh,30rem)] lg:overflow-y-auto"
       >
         <pre className="font-mono text-[10px] leading-3 sm:text-xs sm:leading-4">
           <code>
