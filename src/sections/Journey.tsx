@@ -160,7 +160,7 @@ export default function Journey() {
                   <div
                     role="group"
                     aria-label={`Itens de ${selectedSection.label}`}
-                    className="flex flex-wrap gap-2 border-b border-white/10 pb-6"
+                    className="flex min-w-0 flex-nowrap gap-2 overflow-x-auto border-b border-white/10 pb-6 md:flex-wrap md:overflow-visible"
                   >
                     {selectedSection.items.map((item) => {
                       const isActive = activeItem === item.id;
@@ -178,7 +178,7 @@ export default function Journey() {
                             shouldReduceMotion ? undefined : { scale: 0.97 }
                           }
                           transition={{ duration: 0.2 }}
-                          className={`cursor-pointer max-w-full rounded-lg border px-4 py-2.5 text-sm wrap-break-word transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                          className={`cursor-pointer shrink-0 rounded-lg border px-4 py-2.5 text-sm whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                             isActive
                               ? "border-accent/40 bg-accent/10 text-accent"
                               : "border-white/10 text-muted hover:border-white/20 hover:text-foreground"
