@@ -3,7 +3,7 @@ import wikiMoviesImage from "../assets/projects/wiki-movies.png";
 import expensesBankImage from "../assets/projects/expenses-bank.png";
 import ecommerceImage from "../assets/projects/ecommerce-products.png";
 import portfolioFrontend from "../assets/projects/portfolio-frontend.png";
-import githubAPIProfile from "../assets/projects/github-api-profile.png";
+import gitfolio from "../assets/projects/gitfolio.png";
 import pomodoroCRUD from "../assets/projects/pomodoro-crud.png";
 import climaTempoAPI from "../assets/projects/clima-tempo-api.png";
 import vamosMudarOMundo from "../assets/projects/vamos-mudar-o-mundo.png";
@@ -83,6 +83,28 @@ export const projects: IProject[] = [
   },
   {
     number: "04",
+    title: "Gitfolio",
+    category: "Front-End",
+    description:
+      "Aplicação que consome a API do GitHub para consultar e exibir informações de perfis e seus respectivos repositórios. Utiliza Context API para gerenciamento e compartilhamento de estados, permitindo pesquisar e filtrar repositórios por nome, descrição, linguagem de programação e disponibilidade de homepage, além de organizar os resultados por meio de paginação dinâmica.",
+    challenge:
+      "Implementar uma lógica de filtragem combinada e paginação dos repositórios, garantindo que os resultados fossem atualizados corretamente conforme os critérios selecionados e que a navegação entre páginas acompanhasse as alterações nos filtros. Para a lógica da paginação, contei com o auxílio do ChatGPT na compreensão e implementação das regras de exibição dos números das páginas e das reticências",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Context API",
+      "Fetch API",
+    ],
+    caseStudy: "#studyCase",
+    github: "https://github.com/maxsueldev/gitfolio",
+    demo: "https://gitfolio-profile.vercel.app/",
+    image: gitfolio,
+    filter: ["React", "TypeScript", "Tailwind", "Context API"],
+    relevance: "secundario",
+  },
+  {
+    number: "05",
     title: "Ecommerce Products",
     category: "Front-End",
     description:
@@ -102,22 +124,6 @@ export const projects: IProject[] = [
     demo: "https://ecommerce-products-max.vercel.app",
     image: ecommerceImage,
     filter: ["React", "TypeScript", "Tailwind", "Context API"],
-    relevance: "secundario",
-  },
-  {
-    number: "05",
-    title: "Github API Profile",
-    category: "Front-End",
-    description:
-      "Aplicação que consome a API do GitHub para consultar e exibir informações de perfis e seus respectivos repositórios. Utiliza JavaScript para manipulação dinâmica do DOM, permitindo apresentar os dados do usuário e realizar buscas e filtros de repositórios por nome, descrição, linguagem de programação e homepage.",
-    challenge:
-      "Implementar busca e filtragem de repositórios utilizando JavaScript puro. O desafio foi desenvolver uma lógica capaz de localizar e exibir os repositórios correspondentes aos filtros selecionados, atualizando os resultados dinamicamente no DOM.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    caseStudy: "#studyCase",
-    github: "https://github.com/maxsueldev/githubAPIProfile",
-    demo: "https://github-api-profile-max.vercel.app/",
-    image: githubAPIProfile,
-    filter: ["JavaScript", "API"],
     relevance: "secundario",
   },
   {
