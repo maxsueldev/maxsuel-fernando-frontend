@@ -151,7 +151,7 @@ function Projects() {
               <div className="flex flex-col gap-10">
                 {mainProjects.map((project) => (
                   <motion.div
-                    key={project.number}
+                    key={project._id}
                     initial={shouldReduceMotion ? false : "hidden"}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
@@ -201,7 +201,7 @@ function Projects() {
                   <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-7">
                     {secondaryProjects.map((project) => (
                       <motion.div
-                        key={project.number}
+                        key={project._id}
                         variants={fadeUp}
                         transition={transition}
                       >
@@ -251,7 +251,7 @@ function Projects() {
                   <div className="grid grid-cols-1 items-stretch gap-7 sm:gap-9 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
                     {complementarProjects.map((project) => (
                       <motion.div
-                        key={project.number}
+                        key={project._id}
                         variants={fadeUp}
                         transition={transition}
                       >

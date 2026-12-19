@@ -90,7 +90,7 @@ export default function CodeEditorHero() {
           });
         }
       },
-      position.char === lineLength ? 150 : 25,
+      position.char === lineLength ? 150 : 40,
     );
 
     return () => window.clearTimeout(timeout);

@@ -1,5 +1,5 @@
 export interface IProject {
-  number: string;
+  _id: number;
   title: string;
   category: string;
   description?: string;

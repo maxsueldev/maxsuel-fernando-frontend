@@ -6,7 +6,7 @@ import { FaGithub } from "react-icons/fa6";
 const CardProjectCol2 = (project: IProject) => {
   return (
     <article
-      key={project.number}
+      key={project._id}
       className="px-4 lg:px-6 lg:pb-1 h-full bg-surface border border-white/10 transition-colors duration-300 hover:border-accent/50 rounded-xl"
     >
       <div className="my-4 overflow-hidden">
@@ -31,7 +31,7 @@ const CardProjectCol2 = (project: IProject) => {
 
               {/* Title */}
               <h2
-                id={`project-title-${project.number}`}
+                id={`project-title-${project._id}`}
                 className="text-3xl lg:text-2xl font-display font-semibold"
               >
                 {project.title}

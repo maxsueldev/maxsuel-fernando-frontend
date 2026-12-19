@@ -6,7 +6,7 @@ import type { IProject } from "../interface/IProject";
 const CardProjectCol4 = (project: IProject) => {
   return (
     <article
-      key={project.number}
+      key={project._id}
       className="px-4 lg:pb-2 py-4 lg:py-1 h-full bg-surface border border-white/10 transition-colors duration-300 hover:border-accent/50 rounded-xl"
     >
       <div className="overflow-hidden">
@@ -23,7 +23,7 @@ const CardProjectCol4 = (project: IProject) => {
           {/* Title */}
           <div className="mt-6 lg:mt-0">
             <h2
-              id={`project-title-${project.number}`}
+              id={`project-title-${project._id}`}
               className="text-2xl lg:text-base font-display font-semibold"
             >
               {project.title}
