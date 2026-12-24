@@ -107,7 +107,7 @@ export const projects: IProject[] = [
     title: "Ecommerce Products",
     category: "Front-End",
     description:
-      "Aplicação de e-commerce com catálogo de produtos carregados dinamicamente por meio de uma API REST. Permite explorar os produtos disponíveis e gerenciar o carrinho de compras, com atualização das quantidades e dos itens selecionados. Utiliza Context API para compartilhar e controlar o estado do carrinho entre diferentes componentes da aplicação.",
+      "Aplicação de e-commerce com catálogo de produtos carregados dinamicamente por meio de um JSON. Permite explorar os produtos disponíveis e gerenciar o carrinho de compras, com atualização das quantidades e dos itens selecionados. Utiliza Context API para compartilhar e controlar o estado do carrinho entre diferentes componentes da aplicação.",
     challenge:
       "Implementar o gerenciamento global do carrinho de compras utilizando Context API, garantindo que os diferentes componentes da aplicação compartilhassem e atualizassem as informações dos produtos selecionados de forma consistente.",
     technologies: [
