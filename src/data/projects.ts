@@ -113,16 +113,16 @@ export const projects: IProject[] = [
     technologies: [
       "React",
       "TypeScript",
+      "Tailwind CSS",
       "Firebase",
       "Context API",
       "React Router",
-      "CSS Modules",
     ],
     caseStudy: "#studyCase",
     github: "https://github.com/maxsueldev/expenses-bank",
     demo: "https://expenses-bank-max.vercel.app",
     image: expensesBankImage,
-    filter: ["React", "TypeScript", "Context API", "CSS Modules"],
+    filter: ["React", "TypeScript", "Tailwind", "Context API"],
     relevance: "secundario",
   },
   {
